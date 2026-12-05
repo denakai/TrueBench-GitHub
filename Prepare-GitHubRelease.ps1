@@ -19,7 +19,7 @@ $stage = Join-Path $dest 'TrueBench'
 $assets = Join-Path $dest 'assets'
 New-Item -ItemType Directory -Path $stage,$assets | Out-Null
 # Fresh application build, never copy the old publish root.
-& dotnet publish (Join-Path $root 'src\TrueBench\TrueBench.csproj') -c Release -r win-x64 --self-contained true -o $stage
+& dotnet publish (Join-Path $root 'src\TrueBench\TrueBench.csproj') -c Release -r win-x64 --self-contained true -p:TrueBenchStageApprovedLegal=true -o $stage
 if ($LASTEXITCODE -ne 0) { throw 'Application publish failed.' }
 & (Join-Path $root 'WorkstationNative\Build-Native.ps1')
 $old = Join-Path $root 'publish'
