@@ -1,0 +1,37 @@
+# TrueBench — technical specification
+Revision 0.1 / scoring draft / 2026-12-04
+
+## Product contract
+Three independent uncapped indices: Gaming, Desktop, Workstation. No overall grade, no score drift from community results. Fixed versioned reference measurements; preserve raw values, units, workload version, hardware and scoring version. Normalize higher-is-better as 10000*value/reference; lower-is-better as 10000*reference/value. No official score until all required tests are valid. Unsupported features (e.g. no RT) distinct from failure or missing data. Scores model capability, not universal FPS or application throughput. No vendor bonuses. Local-first, optional future online comparisons. Standard target 5–10 minutes, quick 2–3, extended 20–45+; distinct result classes.
+
+## CPU and memory draft
+Normalized CPU metrics S single-thread, M multi-thread, P physics, Z compression/decompression composite (equal weights provisional). Gaming CPU=.55S+.05M+.25P+.15Z; Desktop=.60S+.15M+.10P+.15Z; Workstation latest=.10S+.60M+.10P+.10 compression+.10 decompression. RAM read/write/copy weights G=.50/.20/.30, D=.40/.30/.30, W=.35/.35/.30. CPU/RAM blend G=.80/.20, D=.85/.15, W=.70/.30. Hierarchy multiplier H^k where H=wL*(reference latency/measured effective latency)+(1-wL)*(normalized cache bandwidth/10000); G wL=.7 k=.45, D=.6/.30, W=.4/.15. Effective latency workload sets 8/16/32/64/128/256/512 MiB with provisional weights 5/10/15/25/25/15/5. Validate overlap with CPU tests.
+
+Gaming RAM capacity anchors GB: 2:.01,4:.05,6:.12,8:.25,12:.55,16:.8,24:.905,32:.98,48:.992,64+:1; interpolate logarithmically in capacity. Apply once to whole system. Desktop draft anchors 1:.02,2:.10,4:.35,6:.60,8:.80,12:.91,16:.98,24:.992,32+:1. Workstation RAM target=32*(CPU_W/10000)^.85; ratio installed/target; multiplier ratio^.65 below 1, ratio^.15 above; apply to CPU/RAM subsystem. System-wide critical shortage penalty remains undecided.
+
+## GPU draft
+Gaming raw P=.85 raster+.15 RT. Unsupported RT zero; failed/missing invalid. Dedicated VRAM multiplier D=max(0,16-V); X=.095*(P/10000)*(D/8)^2*(8/V); M=1-.75*X/(1+X). Shared-memory iGPU policy unresolved; do not apply dedicated formula blindly. Workstation raw weights general compute 30%, rendering 25%, professional viewport 20%, measured VRAM bandwidth 15%, raster 5%, RT 5%. VRAM multiplier (V/12)^.8 below 12 GB, (V/12)^.2 at or above. Desktop GPU model unresolved. Native tests need validation against Fire Strike, Solar Bay Extreme, Geekbench, Blender, SPECviewperf.
+
+## Storage draft
+Sequential read/write, 4K Q1T1 read/write weights G=.25/.05/.60/.10, D=.15/.10/.50/.25, W=.30/.30/.20/.20. SATA reference example 550/500/40/100 MB/s (not finalized). G/D effective index for ratio x below 1: 10000*x^.8; above 1: 10000*(1+k*ln(x)), k=.10/.08 respectively. Gaming final retention target HDD slow .92, 7200 .95, SATA .99, Gen3 .997, Gen4 .999, Gen5 1; derive from measurements, not drive labels; mapping unresolved. Gaming/desktop capacity curves proposed but final integration unresolved. W speed=10000*x^.8; effective capacity C=SSD TB+.25*HDD TB; storage index= speed*C^.2. Workstation target capacity=((.55*P+.35*G)/9000)^.65 TB; adequacy=min(1,(C/target)^.25)*min(1,(speed/10000)^.2). This deliberately applies a second limitation beyond subsystem contribution; validate. Primary drive only for standard speed tests; inventory all physical storage without double counting partitions or RAID. Sustained writes extended.
+
+## Final system aggregation
+Gaming=(.4*CPU_RAM+.6*GPU)*RAM_capacity*storage_retention. Workstation=(.55*CPU_RAM+.35*GPU+.10*Storage)*storage_adequacy. Desktop provisional CPU/RAM 75%, GPU 5%, storage 20%; exact capacity application and GPU metrics unresolved. References not frozen: native workloads require fresh measured baselines. Do not use simulated historical component numbers as production references.
+
+## Benchmark execution plan
+Budget seconds: inventory 10, CPU 80 (single 15, multi 25, compression 10, decompression 10, physics 20), memory 40, DX11 raster 100, DXR 30, workstation GPU 90, storage 60, result/validation 20; total 430. Includes planned overhead but unmeasured. Fixed-duration throughput, deterministic workloads, warm-up, validate outputs, avoid overlapping workloads. Use C++20 native worker processes, WPF/.NET 10 UI, SQLite, JSON records. DiskSpd candidate with safe temporary test files only; cap writes and free-space requirements, never raw disk writes. 7-Zip candidate subject to redistribution review. Native viewport cannot be assumed to replicate professional driver optimizations. Extended external benchmarks optional, not equivalent to standard scores. Verify licenses before bundling.
+
+## Validation and release gates
+First implement CPU/memory/storage modules; then GPU raster/RT and compute/viewport. Benchmark across vendors, old GPUs, iGPU, NUMA, >64 threads, thermal and power states. Target repeat variation <2%, rank correlation >.95, typical relative deviation <5–10%, standard runtime <10 min; targets not proven. Use held-out hardware to avoid tuning to two GPUs. Record OS/driver, selected adapter, power mode, test settings, errors. No public leaderboard until validation and result integrity controls. WMI inventory only in 0.1; DXGI adapter VRAM and physical disk classification pending. Hard timeout/process isolation pending. Windows build/run must be verified on user hardware.
+
+## Implementation update — 0.2.0
+First experimental CPU suite uses managed scalar C# ray/sphere rendering, zlib blocks and particle simulation, fixed measurement windows 15/25/10/10/20 seconds. These replace the planned external tools only in this prototype and need cross-hardware validation before normalization. No reference values or official scores are assigned. Existing scoring functions are retained unchanged. DXGI memory inventory and Windows Storage provider inventory are best effort; physical OS drive mapping remains pending. Existing JSON and SQLite format retained.
+
+### V0.3 implementation note
+Memory metrics mem-0.3.0 use fixed-size SSE2 cached sequential kernels, with single-worker and aggregate throughput, and dependent random pointer chains. Fixed cache probe sizes are not guaranteed to correspond to L1/L2/L3 on all CPUs. Calibration and NUMA/affinity validation are pending; no score references are established. CPU workloads retain cpu-0.2.0. The suite version is 0.3.
+
+### V0.4 implementation note
+Storage prototype uses native Win32 synchronous unbuffered file I/O (1 MiB sequential, 4 KiB random, Q1T1, 10-second measurement windows, 1 GiB temporary file per test). The planned DiskSpd integration is deferred. File preparation, final write flush and cleanup can affect wall time; final write flush is included in throughput. Tests target the Windows volume only when the local test directory is on that volume and not redirected. Raw results version: storage-0.4.0. No score calibration or performance accuracy claims at this stage; functional testing only.
+
+### V0.5 implementation note
+Initial native D3D11 COM interop raster prototype: procedural geometry, pixel ALU and mixed workloads. GPU completion is drained at measurement boundaries; displayed FPS includes presentation and CPU submission. Dedicated GPU is selected by largest reported dedicated VRAM, not user preference. DXR, GPU timestamp timing, frame-time percentiles, textures, complex scenes and calibration are pending. No hardware ray tracing score is inferred from raster tests.

@@ -1,0 +1,14 @@
+# TrueBench 0.7.1
+Build with Build.ps1 as before. Native probe uses Windows SDK D3D11, D3D12 and DXGI headers, loads DX12 and Vulkan dynamically, and needs no Vulkan SDK. No timed workload algorithm is changed. Scoring remains disabled.
+
+Run complete benchmark or Save diagnostic run to capture Preflight and ElapsedSeconds in exported history JSON. Probe enumerates hardware adapters by high-performance preference where available, records vendor/device IDs, LUID, memory, device creation HRESULTs and DXR query HRESULT/tier. Vulkan loader and instance enumeration are system-wide only; they do not establish engine-specific compatibility. Unknown or failed capability checks are not evidence of unsupported hardware. Only explicit all-adapter negatives are gated; missing files and low memory/disk space are skipped. Existing native and external engines still choose their own adapters; no cross-engine forced adapter selection yet. Existing name-based consistency checks remain. Memory/disk checks are conservative, not guarantees against paging or resource exhaustion. ElapsedSeconds includes preflight, workloads and intermediate checkpoint writes, excluding the final checkpoint write and UI handling. Old history remains readable with optional new fields.
+
+## Portable transfer
+After rebuilding on the development machine, run Make-Portable.ps1. Default destination is TrueBench-Portable-0.7.1 next to publish; choose a new directory using -Destination for repeat exports. Script checks entry files, copies self-contained runtime and three packaged engine directories, writes a file-size manifest, excludes Graphics/Bistro editable project. No source or results database is needed on the test PC. It does not certify all runtime assets or licenses. Copy the entire folder to a Windows x64 test machine with appropriate graphics drivers. Engine redistributable prerequisites may still be necessary (e.g. Unreal prerequisite installer included by the engine, if present). Do not distribute publicly until asset redistribution rights are reviewed. Results remain in local app data.
+
+## Validation checklist
+1. Save diagnostic run and export JSON: confirm adapters, Vulkan result, tier, dependency status and elapsed time.
+2. Run full suite and export; check 38 measurements and duration. Cancel a separate run and verify completed results persist, no external child remains, and a subsequent run works. Interrupt/recovery testing remains outstanding.
+3. Build portable folder and transfer to 8700G machine; run diagnostic then full suite. Repeat on NVIDIA and older GPUs. No performance calibration during functional tests.
+
+Windows compilation and execution of this update are not verified in the source packaging environment. CPU/memory/storage raw sample instrumentation deferred; existing notes retained. No change to workload version identifiers.

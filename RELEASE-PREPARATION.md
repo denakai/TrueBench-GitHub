@@ -1,0 +1,5 @@
+# TrueBench 0.9.0.8 testing distribution
+
+Keep the existing development folder. Extract this clean source archive into a separate Git repository; copy Prepare-GitHubRelease.ps1 and Install-Release.ps1 into the existing development root to package its compiled engine exports. Run Prepare-GitHubRelease.ps1 from that root. It builds a fresh self-contained application, copies the native tools and compiled engine exports, and creates release-out/assets with split ZIP parts, SHA-256 manifest and reconstruction script. Requires free space for the staged tree, ZIP and split parts. Review all runtime files and third-party redistribution rights before uploading. Never commit release-out or publish to Git. On the target machine download all assets to one folder and run Install-Release.ps1. Existing local data is not reset. Fresh Windows profiles start with empty history.
+
+Windows packaging and extraction scripts have not been executed in this environment. Test locally before publishing. The manifest provides integrity, not publisher authentication.
