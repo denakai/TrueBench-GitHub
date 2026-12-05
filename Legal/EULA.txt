@@ -1,0 +1,29 @@
+TrueBench 0.9.0.11 Testing Preview - Distribution Terms
+
+Publisher: TrueBench
+Support: GitHub Issues (official TrueBench repository)
+
+The original TrueBench software is available under the MIT License included
+with this distribution. These terms add no conditions to the exercise of MIT
+rights, including use, copying, modification and redistribution of covered
+source and binaries. The MIT License governs the original TrueBench software.
+
+Bundled third-party engines, assets and dependencies are governed by their own
+licenses and notices. This agreement does not grant rights to extract, reuse
+or redistribute restricted components. Third-party components may be used or
+redistributed to the extent their applicable terms or law permit. Review the
+accompanying third-party notices for component-specific terms.
+
+Scores are provisional. To the maximum extent permitted by law, the preview
+and third-party components are provided as is, without warranties or
+conditions, including merchantability, fitness for a particular purpose and
+noninfringement. To the maximum extent permitted by law, TrueBench and
+third-party licensors, including Epic Games, Unity and their licensors and
+service providers, disclaim liability for claims, damages and losses arising
+from use of the preview or bundled technology, including indirect or
+consequential damages. Third-party licensors do not provide support under
+these terms. Mandatory consumer rights and liabilities remain in effect.
+
+TrueBench stores benchmark results locally. Users can export results, and
+the application requires no online account. The online installer connects
+to the release host to download the installation files.

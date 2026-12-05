@@ -12,6 +12,9 @@ namespace TrueBench;
 public partial class MainWindow : Window {
  bool lightTheme; double remainingEstimate; TimeSpan estimateAt; bool closingAfterRun; Hardware? hardware; CancellationTokenSource? cancellation; List<Run> history=new();
  public MainWindow(){InitializeComponent();LoadTheme();PopulateScoring();Closing+=(_,e)=>{if(cancellation!=null){e.Cancel=true;closingAfterRun=true;cancellation.Cancel();Status.Text="Cancelling before closing…";}};SourceInitialized+=(_,_)=>ApplyDarkTitleBar();Loaded+=async (_,_)=>{LoadHistory();ShowLatest();await RefreshHardware();};}
+ void OpenLegalClick(object sender, RoutedEventArgs e){
+  try{var folder=Path.Combine(AppContext.BaseDirectory,"Legal");if(!Directory.Exists(folder))throw new DirectoryNotFoundException(folder);Process.Start(new ProcessStartInfo(folder){UseShellExecute=true});}catch(Exception ex){MessageBox.Show(ex.Message,"Legal documents unavailable");}
+ }
  // Native Windows caption styling; preserve standard window controls and snapping.
  [DllImport("dwmapi.dll")]
  static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);

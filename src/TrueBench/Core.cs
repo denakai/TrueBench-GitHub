@@ -27,7 +27,7 @@ public interface IBenchmark { string Id {get;} Task<Measurement> RunAsync(Cancel
 public sealed class InventoryCheck : IBenchmark { public string Id=>"inventory.check"; public Task<Measurement> RunAsync(CancellationToken token){token.ThrowIfCancellationRequested();return Task.FromResult(new Measurement(Id,null,"","not_scored","0.1","Inventory only; performance workload not implemented."));} }
 public record RunProgress(int Completed,int Total,string Current,double EstimatedRemainingSeconds);
 public static class Orchestrator {
- public const string Version="0.9.0.8";
+ public const string Version="0.9.0.11";
  public static string WorkloadVersion(string id)=>id switch {
   "gpu.vulkan"=>"bistro-0.5.4", "gpu.dx11"=>"garden-0.5.5.2", "gpu.dx12.dxr"=>"electricdreams-0.5.6.2",
   "gpu.workstation.pathtrace"=>WorkstationGpuBench.PathVersion, "inventory.check"=>"0.1",

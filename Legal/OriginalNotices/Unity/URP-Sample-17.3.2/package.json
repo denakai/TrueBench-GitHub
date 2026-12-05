@@ -1,0 +1,32 @@
+{
+  "name": "com.unity.template.urp-sample",
+  "displayName": "Universal Render Pipeline",
+  "version": "17.3.2",
+  "type": "template",
+  "host": "hub",
+  "unity": "6000.6",
+  "description": "These four environments showcase the versatility, scalability, and customizability of the Universal Render Pipeline (URP). The project demonstrates the wide range of URP 3D projects, by presenting different art styles, rendering paths, and scene complexities, tailored for a wide range of platforms, from mobile and untethered devices to high-end PCs and consoles.",
+  "dependencies": {
+    "com.unity.cinemachine": "6.6.0",
+    "com.unity.ide.rider": "3.0.40",
+    "com.unity.ide.visualstudio": "2.0.28",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.render-pipelines.universal-config": "17.6.0",
+    "com.unity.timeline": "6.6.0",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.visualeffectgraph": "17.6.0",
+    "com.unity.collab-proxy": "2.13.6"
+  },
+  "_upm": {
+    "changelog": "- Disabled static batching"
+  },
+  "upmCi": {
+    "footprint": "dfd2a2446591423e4d6323b3ce9e22bf24d35562"
+  },
+  "repository": {
+    "url": "https://github.cds.internal.unity3d.com/unity/unity.git",
+    "type": "git",
+    "revision": "8de3f4a021bf0f7e873aa848d70fc26febca3816"
+  }
+}
