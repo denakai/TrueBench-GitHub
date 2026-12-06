@@ -4,16 +4,13 @@ TrueBench is a Windows hardware benchmark with 38 workloads covering CPU, memory
 
 ## Download and extract
 
-Use the portable build from the [0.9.0.11 Portable Testing Preview](https://github.com/denakai/TrueBench-GitHub/releases/tag/TrueBench-v0.9.0.11-Portable-TestingPreview). Download the six numbered ZIP parts, ReleaseManifest.json, EULA.txt and Install-Release.ps1 into one folder. The earlier graphical installer release is on hold after a Microsoft Defender detection.
+[Download TrueBench 0.9.0.11 for Windows x64 (7.68 GiB)](https://pub-4ece6a6565e64762a99fa4a1ea88677e.r2.dev/TrueBench-0.9.0.11-win-x64.zip)
 
-Open PowerShell in the download folder and run:
+Extract the ZIP to a new folder and open TrueBench.exe. Benchmark history stays in %LOCALAPPDATA%\TrueBench.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Release.ps1
-.\TrueBench\TrueBench.exe
-```
+SHA-256: $sha
 
-The first command displays the release terms and verifies SHA-256 for every part and the reconstructed archive before extracting it into a new TrueBench folder. Allow space for the downloaded parts, reconstructed ZIP on the temporary drive, and extracted files. Benchmark history stays in %LOCALAPPDATA%\TrueBench.
+If the direct download is unavailable, the [GitHub portable release](https://github.com/denakai/TrueBench-GitHub/releases/tag/TrueBench-v0.9.0.11-Portable-TestingPreview) also offers a split ZIP and an extraction script. The earlier graphical installer release is on hold.
 
 Use 64-bit Windows 10 version 2004 (build 19041) or later, or Windows 11, with current GPU drivers. The portable app includes the .NET desktop runtime. Full graphics coverage requires Direct3D 11, Vulkan, and Direct3D 12 with hardware ray tracing. The storage suite requires at least 5 GiB free on the Windows volume.
 
