@@ -2,11 +2,21 @@
 
 TrueBench is a Windows hardware benchmark with 38 workloads covering CPU, memory, storage and graphics. It stores results locally in SQLite under `%LOCALAPPDATA%\TrueBench`. Results can be exported as JSON.
 
-## Install
+## Download and extract
 
-Once the public release is available, download `TrueBench-Setup.exe` from this repository's Releases page. The graphical wizard downloads the application and benchmark payload over HTTPS, checks SHA-256 for each file, then installs to the selected empty directory. The existing candidate downloads about 7.55 GiB. Allow space for that download on the temporary drive and for the installed application at the destination. Use Windows Apps settings to uninstall.
+Use the portable build from the [0.9.0.11 Portable Testing Preview](https://github.com/denakai/TrueBench-GitHub/releases/tag/TrueBench-v0.9.0.11-Portable-TestingPreview). Download the six numbered ZIP parts, ReleaseManifest.json, EULA.txt and Install-Release.ps1 into one folder. The earlier graphical installer release is on hold after a Microsoft Defender detection.
 
-Use 64-bit Windows 10 version 2004 (build 19041) or later, or Windows 11, with current GPU drivers. The packaged application includes the .NET desktop runtime. Full graphics coverage requires Direct3D 11, Vulkan, and Direct3D 12 with hardware ray tracing. The storage suite requires at least 5 GiB free on the Windows volume. Hardware support and available workloads are reported by the app.
+Open PowerShell in the download folder and run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Release.ps1
+.\TrueBench\TrueBench.exe
+```
+
+The first command displays the release terms and verifies SHA-256 for every part and the reconstructed archive before extracting it into a new TrueBench folder. Allow space for the downloaded parts, reconstructed ZIP on the temporary drive, and extracted files. Benchmark history stays in %LOCALAPPDATA%\TrueBench.
+
+Use 64-bit Windows 10 version 2004 (build 19041) or later, or Windows 11, with current GPU drivers. The portable app includes the .NET desktop runtime. Full graphics coverage requires Direct3D 11, Vulkan, and Direct3D 12 with hardware ray tracing. The storage suite requires at least 5 GiB free on the Windows volume.
+
 
 ## Performance indices
 
