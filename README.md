@@ -8,7 +8,7 @@ TrueBench is a Windows hardware benchmark with 38 workloads covering CPU, memory
 
 Extract the ZIP to a new folder and open TrueBench.exe. Benchmark history stays in %LOCALAPPDATA%\TrueBench.
 
-SHA-256: $sha
+SHA-256: 35f3111bdcbd52797c2ab3fd7a2b86c8e7024b0aaf47b7e50968451eb297ea21
 
 If the direct download is unavailable, the [GitHub portable release](https://github.com/denakai/TrueBench-GitHub/releases/tag/TrueBench-v0.9.0.11-Portable-TestingPreview) also offers a split ZIP and an extraction script. The earlier graphical installer release is on hold.
 
